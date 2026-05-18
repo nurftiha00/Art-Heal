@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
+import { Loader2 } from 'lucide-react';
 import SplashScreen from './components/SplashScreen';
 import WelcomePage from './components/WelcomePage';
 import AuthPage from './components/AuthPage';
@@ -15,6 +16,7 @@ import ActivityPicker from './components/ActivityPicker';
 import ClosingPage from './components/ClosingPage';
 import { View, Reflection, HomeSection } from './types';
 import { cn } from './lib/utils';
+import { supabase } from './lib/supabase';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<View>('splash');
@@ -25,9 +27,34 @@ export default function App() {
   const [selectedActivity, setSelectedActivity] = useState('');
   const [currentArtwork, setCurrentArtwork] = useState('');
   const [completedActivities, setCompletedActivities] = useState<string[]>([]);
+  const [isInitializing, setIsInitializing] = useState(true);
+
+  useEffect(() => {
+    // Check active sessions and subscribe to auth changes
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        setUserName(session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'Trainee');
+        setCurrentView('home');
+      }
+      setIsInitializing(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUserName(session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'Trainee');
+        setCurrentView('home');
+      } else {
+        setUserName('');
+        setCurrentView('auth');
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   const handleSplashComplete = () => {
-    setCurrentView('welcome');
+    if (!userName) setCurrentView('welcome');
+    else setCurrentView('home');
   };
 
   const handleWelcomeNext = () => {
@@ -39,11 +66,20 @@ export default function App() {
     setCurrentView('home');
   };
 
-  const handleUpdateProfile = (name: string) => {
-    setUserName(name);
+  const handleUpdateProfile = async (name: string) => {
+    try {
+      const { error } = await supabase.auth.updateUser({
+        data: { full_name: name }
+      });
+      if (error) throw error;
+      setUserName(name);
+    } catch (err) {
+      console.error('Error updating profile:', err);
+    }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
     setUserName('');
     setCurrentView('auth');
   };
@@ -76,6 +112,11 @@ export default function App() {
 
   return (
     <div className={cn("min-h-screen relative font-sans transition-colors duration-500", darkMode ? "bg-stone-900 text-stone-100 dark" : "bg-brand-bg text-[#1a1a1a]")}>
+      {isInitializing && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-bg">
+          <Loader2 className="w-10 h-10 text-brand-primary animate-spin" />
+        </div>
+      )}
       <AnimatePresence mode="wait">
         {currentView === 'splash' && (
           <SplashScreen key="splash" onComplete={handleSplashComplete} />
