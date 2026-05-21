@@ -199,11 +199,11 @@ export default function HomePage({
 function SessionsSection() {
   return (
     <div className="space-y-6">
-      <div className="glass p-10 rounded-[3rem] shadow-2xl border-white/80">
-        <h3 className="serif text-3xl mb-6 font-bold text-slate-900 tracking-tight">Training Sessions</h3>
-        <p className="text-base opacity-60 mb-8 font-medium text-slate-600">Manage counseling practice and session management page. View completed and ongoing activities here.</p>
+      <div className="glass p-5 md:p-10 rounded-[1.5rem] md:rounded-[3rem] shadow-2xl border-white/80">
+        <h3 className="serif text-2xl md:text-3xl mb-4 md:mb-6 font-bold text-slate-900 tracking-tight">Training Sessions</h3>
+        <p className="text-sm md:text-base opacity-60 mb-6 md:mb-8 font-medium text-slate-600">Manage counseling practice and session management page. View completed and ongoing activities here.</p>
         
-        <div className="overflow-hidden border border-slate-200 rounded-[2rem] shadow-sm bg-white/40">
+        <div className="overflow-x-auto border border-slate-200 rounded-[1.5rem] shadow-sm bg-white/40">
           <table className="w-full text-left">
             <thead className="bg-slate-50/50 text-slate-500 text-xs uppercase font-bold tracking-[0.2em]">
               <tr>
@@ -236,8 +236,8 @@ function SessionsSection() {
 
 function ReflectionsSection() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-      <div className="glass p-10 rounded-[3rem] shadow-2xl border-white/80">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10">
+      <div className="glass p-5 md:p-10 rounded-[1.5rem] md:rounded-[3rem] shadow-2xl border-white/80">
         <h3 className="serif text-3xl mb-4 font-bold text-slate-900 tracking-tight">Reflection Notes</h3>
         <p className="text-sm opacity-60 mb-8 font-medium text-slate-600">Write reflection notes, record emotional responses, and review previous reflections to monitor growth.</p>
         
@@ -252,7 +252,7 @@ function ReflectionsSection() {
         </div>
       </div>
 
-      <div className="glass p-10 rounded-[3rem] bg-slate-50/30 shadow-xl border-dashed border-slate-300">
+      <div className="glass p-5 md:p-10 rounded-[1.5rem] md:rounded-[3rem] bg-slate-50/30 shadow-xl border-dashed border-slate-300">
         <h3 className="text-xl font-bold mb-8 flex items-center gap-3 text-brand-primary">
           <BookOpen className="w-6 h-6" />
           Recent Reflections
@@ -281,15 +281,15 @@ function ReflectionCard({ date, summary }: { date: string, summary: string }) {
 
 function TrainingSection() {
   return (
-    <div className="space-y-12">
-      <div className="p-12 rounded-[4rem] bg-gradient-to-br from-indigo-600 via-indigo-500 to-brand-primary text-white border-none relative overflow-hidden shadow-[0_20px_50px_-10px_rgba(99,102,241,0.4)]">
-        <div className="absolute top-0 right-0 p-12 opacity-10">
+    <div className="space-y-6 md:space-y-12">
+      <div className="p-6 md:p-12 rounded-[2rem] md:rounded-[4rem] bg-gradient-to-br from-indigo-600 via-indigo-500 to-brand-primary text-white border-none relative overflow-hidden shadow-[0_20px_50px_-10px_rgba(99,102,241,0.4)]">
+        <div className="absolute top-0 right-0 p-12 opacity-10 hidden sm:block">
           <Brain className="w-72 h-72" />
         </div>
         <div className="relative z-10">
-          <h3 className="serif text-5xl mb-6 font-bold tracking-tight">Training Guidance</h3>
-          <p className="opacity-90 max-w-xl text-xl leading-relaxed font-medium mb-10 text-indigo-50">Access counseling trainee guidance, practice expressive therapy skills, and learn activity instructions and support materials.</p>
-          <button className="bg-white text-brand-primary px-12 py-5 rounded-3xl font-black uppercase tracking-[0.2em] text-sm hover:shadow-2xl hover:scale-105 active:scale-95 transition-all shadow-xl">
+          <h3 className="serif text-3xl md:text-5xl mb-4 md:mb-6 font-bold tracking-tight">Training Guidance</h3>
+          <p className="opacity-95 max-w-xl text-sm md:text-xl leading-relaxed font-medium mb-6 md:mb-10 text-indigo-50">Access counseling trainee guidance, practice expressive therapy skills, and learn activity instructions and support materials.</p>
+          <button className="bg-white text-brand-primary px-6 sm:px-12 py-3 sm:py-5 rounded-2xl sm:rounded-3xl font-black uppercase tracking-[0.2em] text-xs sm:text-sm hover:shadow-2xl hover:scale-105 active:scale-95 transition-all shadow-xl">
             Explore Modules
           </button>
         </div>
@@ -341,13 +341,13 @@ function SettingsSection({
   return (
     <div className="max-w-4xl space-y-8">
       {/* Profile Header */}
-      <div className="glass p-8 rounded-[3rem] flex flex-col md:flex-row items-center gap-8 shadow-2xl">
-        <div className="relative group">
-          <div className="w-32 h-32 rounded-full bg-white/40 border-4 border-white shadow-xl flex items-center justify-center text-4xl font-bold text-brand-primary backdrop-blur-md">
+      <div className="glass p-5 md:p-8 rounded-[1.5rem] md:rounded-[3rem] flex flex-col md:flex-row items-center gap-6 md:gap-8 shadow-2xl">
+        <div className="relative group shrink-0">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-white/40 border-4 border-white shadow-xl flex items-center justify-center text-3xl sm:text-4xl font-bold text-brand-primary backdrop-blur-md">
             {userName[0]}
           </div>
-          <button className="absolute bottom-0 right-0 p-3 bg-brand-primary text-white rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all">
-            <Camera className="w-5 h-5" />
+          <button className="absolute bottom-0 right-0 p-2 sm:p-3 bg-brand-primary text-white rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all">
+            <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
         
@@ -431,7 +431,7 @@ function SettingsSection({
 
 function SettingsCard({ title, icon, children }: { title: string, icon: React.ReactNode, children: React.ReactNode }) {
   return (
-    <div className="glass p-8 rounded-[2.5rem] shadow-xl border-white/60">
+    <div className="glass p-5 sm:p-8 rounded-[1.5rem] md:rounded-[2.5rem] shadow-xl border-white/60">
       <div className="flex items-center gap-3 mb-6">
          <div className="p-2.5 bg-white/60 rounded-xl shadow-sm backdrop-blur-md">{icon}</div>
          <h4 className="font-bold text-brand-primary uppercase tracking-widest text-xs">{title}</h4>

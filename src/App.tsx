@@ -159,6 +159,12 @@ export default function App() {
           <ClosingPage 
             key="closing"
             onReturnHome={() => setCurrentView('home')}
+            currentActivity={selectedActivity}
+            onNextActivity={(nextAct) => {
+              setSelectedActivity(nextAct);
+              setCurrentArtwork('');
+              setCurrentView('session');
+            }}
           />
         )}
       </AnimatePresence>

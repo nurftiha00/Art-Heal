@@ -10,7 +10,9 @@ import {
   Eraser, 
   Pencil,
   Palette as PaletteIcon,
-  Circle
+  Circle,
+  HelpCircle,
+  Sparkles
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -42,8 +44,18 @@ export default function CanvasSession({ onBack, onComplete, activityType }: Canv
   const [brushSize, setBrushSize] = useState(5);
   const [tool, setTool] = useState<'pen' | 'eraser'>('pen');
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
+  const [showTip, setShowTip] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<any>(null);
+
+  useEffect(() => {
+    // Auto-hide the popup card after 6 seconds
+    setShowTip(true);
+    const timer = setTimeout(() => {
+      setShowTip(false);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, [activityType]);
 
   useEffect(() => {
     const updateSize = () => {
@@ -112,6 +124,20 @@ export default function CanvasSession({ onBack, onComplete, activityType }: Canv
         </div>
 
         <div className="flex items-center gap-2">
+          <button 
+            onClick={() => setShowTip(prev => !prev)}
+            title="Helper Guide"
+            className={cn(
+              "p-2 md:p-3 rounded-xl border transition-all font-bold flex items-center gap-1.5 md:gap-2",
+              showTip 
+                ? "bg-indigo-50 border-indigo-200 text-indigo-600 shadow-inner" 
+                : "bg-white/60 border-white/80 hover:bg-white text-brand-primary shadow-sm"
+            )}
+          >
+            <HelpCircle className="w-5 h-5" />
+            <span className="hidden sm:inline text-xs uppercase tracking-wider font-extrabold pb-[1px]">Guide</span>
+          </button>
+          
           <button 
             onClick={handleUndo}
             disabled={lines.length === 0}
@@ -221,15 +247,33 @@ export default function CanvasSession({ onBack, onComplete, activityType }: Canv
 
         {/* Activity Overlay Tip */}
         <AnimatePresence>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="absolute top-8 left-1/2 -translate-x-1/2 p-4 bg-black/80 backdrop-blur-md rounded-2xl text-white text-center shadow-xl max-w-sm"
-          >
-             <p className="text-sm font-light leading-relaxed">
-                {TIP_MAPPINGS[activityType] || "Express your feelings freely on the canvas."}
-             </p>
-          </motion.div>
+          {showTip && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              className="absolute top-4 left-1/2 -translate-x-1/2 p-4 md:p-5 bg-slate-900/95 text-white shadow-2xl rounded-2xl max-w-sm w-[90%] z-30 border border-white/10 backdrop-blur-md"
+            >
+               <div className="flex items-start justify-between gap-3 mb-2">
+                 <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-300">Intervention Guide</span>
+                 </div>
+                 <button 
+                   onClick={() => setShowTip(false)}
+                   className="p-1 text-slate-400 hover:text-white rounded-full bg-white/5 hover:bg-white/15 transition-all cursor-pointer"
+                 >
+                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
+                   </svg>
+                 </button>
+               </div>
+               <p className="text-xs md:text-sm font-medium leading-relaxed text-slate-200 text-left">
+                  {TIP_MAPPINGS[activityType] || "Express your feelings freely on the canvas."}
+               </p>
+               <div className="mt-2 text-[9px] text-slate-400 font-bold italic text-left">Auto-dims in a few seconds • Tap Guide or X</div>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
     </div>

@@ -76,7 +76,7 @@ export default function AuthPage({ onAuth }: AuthPageProps) {
       <motion.div
         initial={{ scale: 0.9, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        className="max-w-md w-full glass p-10 md:p-12 rounded-[3.5rem] shadow-[0_30px_70px_-20px_rgba(99,102,241,0.3)] border-white/80"
+        className="max-w-md w-full glass p-6 sm:p-10 md:p-12 rounded-[2rem] sm:rounded-[3rem] md:rounded-[3.5rem] shadow-[0_30px_70px_-20px_rgba(99,102,241,0.3)] border-white/80"
       >
         <div className="text-center mb-10">
           <div className="w-16 h-16 bg-brand-primary text-white rounded-2xl flex items-center justify-center font-bold shadow-xl shadow-brand-primary/40 mx-auto mb-6 text-xl">AH</div>
