@@ -1,6 +1,6 @@
 export type View = 'splash' | 'welcome' | 'auth' | 'home' | 'session' | 'reflection' | 'closing';
 
-export type HomeSection = 'dashboard' | 'sessions' | 'reflections' | 'training' | 'settings';
+export type HomeSection = 'dashboard' | 'sessions' | 'reflections' | 'training' | 'settings' | 'community' | 'certificates';
 
 export interface Artwork {
   id: string;

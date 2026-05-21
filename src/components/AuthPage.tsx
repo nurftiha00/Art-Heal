@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { User, Lock, ArrowRight, Mail, Loader2 } from 'lucide-react';
+import { User, Lock, ArrowRight, Mail, Loader2, ShieldCheck, GraduationCap } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { supabase } from '../lib/supabase';
 
@@ -50,22 +50,6 @@ export default function AuthPage({ onAuth }: AuthPageProps) {
       }
     } catch (err: any) {
       setError(err.message || 'Authentication failed');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleGuestLogin = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const { data, error: guestError } = await supabase.auth.signInAnonymously();
-      if (guestError) throw guestError;
-      if (data.user) {
-        onAuth('Guest Trainee');
-      }
-    } catch (err: any) {
-      setError(err.message || 'Guest login failed');
     } finally {
       setIsLoading(false);
     }
@@ -144,27 +128,21 @@ export default function AuthPage({ onAuth }: AuthPageProps) {
             {!isLoading && <ArrowRight className="w-5 h-5" />}
           </button>
 
-          {!isRegister && (
-            <div className="relative py-4">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-100"></div>
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-slate-400 font-bold tracking-widest">Or</span>
+          <div className="pt-4 border-t border-slate-100/60 mt-6 space-y-3">
+            <div className="flex items-start gap-3 p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100/50">
+              <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+              <div className="text-left">
+                <span className="block text-[10px] font-black uppercase tracking-wider text-indigo-700">Trainee Verification Core</span>
+                <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed font-semibold">
+                  Access requires registered trainee status. All emotional wave entries and artistic sketches are mapped to accredited practice hours for the <strong>Verified Digital Training Certificate</strong>.
+                </p>
               </div>
             </div>
-          )}
-
-          {!isRegister && (
-            <button
-              type="button"
-              onClick={handleGuestLogin}
-              disabled={isLoading}
-              className="w-full py-4 bg-white border-2 border-slate-100 text-slate-600 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-slate-50 transition-all disabled:opacity-50"
-            >
-              Continue as Guest
-            </button>
-          )}
+            <div className="flex items-center gap-2 justify-center text-[10px] text-slate-400 font-extrabold uppercase tracking-widest bg-slate-50 py-2 rounded-xl">
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Accredited Clinical Curriculum 2026</span>
+            </div>
+          </div>
         </form>
 
         <div className="mt-10 text-center">

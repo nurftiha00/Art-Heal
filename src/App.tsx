@@ -26,8 +26,28 @@ export default function App() {
   const [showActivityPicker, setShowActivityPicker] = useState(false);
   const [selectedActivity, setSelectedActivity] = useState('');
   const [currentArtwork, setCurrentArtwork] = useState('');
-  const [completedActivities, setCompletedActivities] = useState<string[]>([]);
+  const [completedActivities, setCompletedActivities] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('art_heal_completed_activities');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [isInitializing, setIsInitializing] = useState(true);
+
+  // Premium Access State Tracker
+  const [isPremium, setIsPremium] = useState<boolean>(() => {
+    return localStorage.getItem('art_heal_premium') === 'true';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('art_heal_premium', String(isPremium));
+  }, [isPremium]);
+
+  useEffect(() => {
+    localStorage.setItem('art_heal_completed_activities', JSON.stringify(completedActivities));
+  }, [completedActivities]);
 
   useEffect(() => {
     // Check active sessions and subscribe to auth changes
@@ -138,6 +158,9 @@ export default function App() {
             darkMode={darkMode}
             onToggleDarkMode={() => setDarkMode(!darkMode)}
             onUpdateProfile={handleUpdateProfile}
+            isPremium={isPremium}
+            setIsPremium={setIsPremium}
+            completedActivities={completedActivities}
           />
         )}
         {currentView === 'session' && (
@@ -175,6 +198,10 @@ export default function App() {
             onSelect={handleActivitySelect} 
             onCancel={() => setShowActivityPicker(false)}
             completedActivities={completedActivities}
+            isPremium={isPremium}
+            onUpgrade={() => {
+              setIsPremium(true);
+            }}
           />
         )}
       </AnimatePresence>
